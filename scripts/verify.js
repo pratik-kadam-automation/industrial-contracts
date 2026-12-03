@@ -13,7 +13,7 @@ function verify(root = ROOT) {
         seen.add(c.id);
         let data;
         try { data = JSON.parse(fs.readFileSync(c.file, 'utf8')); } catch (e) { problems.push(`${c.id}: not valid JSON (${e.message})`); continue; }
-        for (const p of shapeProblems(c.id, data)) problems.push(`${c.id}: ${p}`);
+        for (const p of shapeProblems(c.id, data, path.join(root, 'contracts'))) problems.push(`${c.id}: ${p}`);
         if (!lock[c.id]) problems.push(`${c.id}: not pinned (run npm run pin, on purpose)`);
         else if (lock[c.id] !== hashFile(c.file)) problems.push(`${c.id}: the fixture changed but its pin did not (a contract change must be deliberate: docs/HOW-TO-CHANGE.md)`);
     }

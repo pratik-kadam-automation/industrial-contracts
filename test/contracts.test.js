@@ -73,3 +73,31 @@ test('site-model/1: the fixture is valid, and every rule catches its violation',
     assert.match(bad((m) => { m.oee[0].ideal_cycle_s = 0; }), /above 0/);
     assert.match(bad((m) => { m.revision = 0; }), /revision must be/);
 });
+
+const { validateScreen } = require('../scripts/screen');
+const screenFixture = () => JSON.parse(fs.readFileSync(path.join(ROOT, 'contracts', 'screen', '1', 'fixture.json'), 'utf8'));
+
+test('screen/1: the fixture is valid against the site model, and every rule catches its violation', () => {
+    const model = siteFixture();
+    assert.deepStrictEqual(validateScreen(screenFixture(), model), []);
+    const bad = (mut, withModel = true) => { const s = screenFixture(); mut(s); return validateScreen(s, withModel ? model : undefined).join(' | '); };
+    const w = (s, id) => s.widgets.find((x) => x.id === id);
+    assert.match(bad((s) => { s.read_only = false; }), /read_only must be true/);
+    assert.match(bad((s) => { w(s, 'run').options.onclick = 'x'; }), /does not exist in a screen/);
+    assert.match(bad((s) => { w(s, 'run').write = true; }), /does not exist in a screen/);
+    assert.match(bad((s) => { w(s, 'run').kind = 'button'; }), /kind must be one of/);
+    assert.match(bad((s) => { w(s, 'speed').x = 1200; }), /does not fit on the canvas/);
+    assert.match(bad((s) => { w(s, 'speed').bind.tag = 'Nope'; }), /is not a tag of machine/);
+    assert.match(bad((s) => { w(s, 'speed').bind.machine_id = 'MC_X'; }), /not in the site model/);
+    assert.match(bad((s) => { w(s, 'speed').bind.tag = 'Run_State'; }), /is not numeric/);
+    assert.match(bad((s) => { w(s, 'run').bind.tag = 'Mould_Level'; }), /needs a tag with role state/);
+    assert.match(bad((s) => { w(s, 'speed').options.min = 9; }), /min below options.max/);
+    assert.match(bad((s) => { w(s, 'run').options.states[0].colour = '#ff0000'; }), /colour token/);
+    assert.match(bad((s) => { w(s, 'trend').options.window_s = 5; }), /window_s must be 10 to 86400/);
+    assert.match(bad((s) => { w(s, 'trend').series = []; }), /needs 1 to 4 series/);
+    assert.match(bad((s) => { w(s, 'title').options.text = ''; }), /needs options.text/);
+    assert.match(bad((s) => { s.widgets[1].id = 'title'; }), /duplicated/);
+    assert.match(bad((s) => { s.site_model_revision = 9; }), /newer than the site model/);
+    assert.match(bad((s) => { s.widgets = s.widgets.filter((x) => x.id !== 'oee'); s.widgets.push({ id: 'oee', kind: 'oee_tile', x: 0, y: 0, w: 100, h: 100, bind: { machine_id: 'MC_CCM_001' } }); model.oee = []; }), /has no OEE mapping/);
+    assert.strictEqual(bad((s) => { w(s, 'speed').bind.tag = 'Nope'; }, false), '');   // without a model only the structure is checked
+});
