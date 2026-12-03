@@ -1,0 +1,19 @@
+{
+  "_comment": "Where each contract's fixture is copied in the other repos. check-consumer compares them (line endings ignored). Paths are inside the consumer repo.",
+  "commissioning-pack/1": [
+    { "repo": "protoprobe",        "path": "tests/fixtures/golden-pack.json" },
+    { "repo": "industrial-backend", "path": "test/fixtures/golden-pack.json" }
+  ],
+  "plc-catalog/1": [
+    { "repo": "protoprobe",        "path": "tests/fixtures/plc-catalog.json" },
+    { "repo": "industrial-backend", "path": "test/fixtures/plc-catalog.json" }
+  ],
+  "lease/1": [
+    { "repo": "protoprobe",        "path": "tests/fixtures/lease-sample.json" },
+    { "repo": "industrial-backend", "path": "test/fixtures/lease-sample.json" }
+  ],
+  "protoprobe-evidence/1": [
+    { "repo": "protoprobe",        "path": "tests/fixtures/evidence-sample.json" },
+    { "repo": "industrial-backend", "path": "test/fixtures/protoprobe-evidence-sample.json" }
+  ]
+}

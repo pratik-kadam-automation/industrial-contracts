@@ -1,0 +1,5 @@
+# fixtures are compared byte for byte (after line-ending normalisation); keep them LF everywhere
+*.json text eol=lf
+*.js text eol=lf
+*.md text eol=lf
+*.sh text eol=lf

@@ -1,0 +1,13 @@
+{
+  "name": "industrial-contracts",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The data formats shared by ProtoProbe, the edge agent, the dashboard backend and the HMI: one documented fixture each, pinned by SHA-256, with a check that every consumer's copy is identical.",
+  "scripts": {
+    "test": "node --test",
+    "verify": "node scripts/verify.js",
+    "pin": "node scripts/pin.js",
+    "check": "node scripts/check.js"
+  },
+  "license": "UNLICENSED"
+}
