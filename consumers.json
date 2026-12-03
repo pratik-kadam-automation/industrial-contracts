@@ -12,6 +12,7 @@
     { "repo": "protoprobe",        "path": "tests/fixtures/lease-sample.json" },
     { "repo": "industrial-backend", "path": "test/fixtures/lease-sample.json" }
   ],
+  "site-model/1": [],
   "protoprobe-evidence/1": [
     { "repo": "protoprobe",        "path": "tests/fixtures/evidence-sample.json" },
     { "repo": "industrial-backend", "path": "test/fixtures/protoprobe-evidence-sample.json" }

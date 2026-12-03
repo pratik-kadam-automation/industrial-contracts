@@ -51,3 +51,25 @@ test('consumer check: same / DIFFERENT / missing / skipped', () => {
     assert.strictEqual(by['lease/1|protoprobe'], 'missing');
     assert.strictEqual(by['lease/1|industrial-backend'], 'skipped');
 });
+
+const { validateSiteModel } = require('../scripts/siteModel');
+const siteFixture = () => JSON.parse(fs.readFileSync(path.join(ROOT, 'contracts', 'site-model', '1', 'fixture.json'), 'utf8'));
+
+test('site-model/1: the fixture is valid, and every rule catches its violation', () => {
+    assert.deepStrictEqual(validateSiteModel(siteFixture()), []);
+    const bad = (mut) => { const m = siteFixture(); mut(m); return validateSiteModel(m).join(' | '); };
+    assert.match(bad((m) => { m.read_only = false; }), /read_only must be true/);
+    assert.match(bad((m) => { m.devices[0].password = 'x'; }), /named like a secret/);
+    assert.match(bad((m) => { m.devices[0].credentials_ref = 'vault:plc1'; }), /^$/);                 // a *_ref name is allowed
+    assert.match(bad((m) => { m.machines[0].tags[0].writable = true; }), /write fields do not exist/);
+    assert.match(bad((m) => { m.machines[0].device = 'nope'; }), /device nope does not exist/);
+    assert.match(bad((m) => { m.machines[0].asset = 'line-1'; }), /must be at level machine/);
+    assert.match(bad((m) => { m.assets[1].parent = 'asset-ccm-1'; }), /cannot sit under a machine/);
+    assert.match(bad((m) => { m.assets[2].id = 'area-casting'; }), /duplicated/);
+    assert.match(bad((m) => { m.machines[0].tags[1].name = 'Casting_Speed'; }), /name missing or duplicated/);
+    assert.match(bad((m) => { m.machines[0].tags[0].datatype = 'banana'; }), /datatype must be one of/);
+    assert.match(bad((m) => { m.oee[0].good_count_tag = 'Casting_Speed'; }), /must have role counter/);
+    assert.match(bad((m) => { m.oee[0].run_state_tag = 'Missing'; }), /is not a tag of that machine/);
+    assert.match(bad((m) => { m.oee[0].ideal_cycle_s = 0; }), /above 0/);
+    assert.match(bad((m) => { m.revision = 0; }), /revision must be/);
+});
