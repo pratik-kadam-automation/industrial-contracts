@@ -28,10 +28,12 @@ function listContracts(root = CONTRACTS) {
 }
 
 /** What each fixture must look like (a sanity check, not a full schema). Returns a list of problems. */
+const { validateSiteModel } = require('./siteModel');
 const SHAPES = {
     'commissioning-pack/1': (d) => (d.schema === 'commissioning-pack/1' ? [] : ['schema must be "commissioning-pack/1"']),
     'plc-catalog/1': (d) => (d.schema === 'plc-catalog/1' && Array.isArray(d.types) ? [] : ['needs schema "plc-catalog/1" and a types list']),
     'lease/1': (d) => (d.test_only === true && d.public_keys && d.leases ? [] : ['a lease fixture must be marked test_only and carry public_keys and leases']),
+    'site-model/1': (d) => validateSiteModel(d),
     'protoprobe-evidence/1': (d) => (d.kind === 'protoprobe-evidence' && d.schema === 1 ? [] : ['needs kind "protoprobe-evidence" and schema 1']),
 };
 
