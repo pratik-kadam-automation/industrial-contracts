@@ -19,5 +19,5 @@ The shared data formats (contracts) of ProtoProbe, the edge agent, `industrial-b
     node scripts/check-consumer.js protoprobe=<path> industrial-backend=<path>     # when you changed a fixture
 
 ## State on 2026-12-03
-Created. Four contracts with fixtures taken from the identical copies in ProtoProbe and `industrial-backend` (compared: all eight copies match). `agent-config/1` and `agent-api/0` still live in `industrial-edge-agent` and are NOT moved yet. `site-model/1` has a proposed v1 fixture and validator (no program produces or reads it yet, the owner must review its README decisions); `screen/1` is only a draft (`docs/drafts/`).
+Created. Four contracts with fixtures taken from the identical copies in ProtoProbe and `industrial-backend` (compared: all eight copies match). `agent-config/1` and `agent-api/0` still live in `industrial-edge-agent` and are NOT moved yet. `site-model/1` has a proposed v1 fixture and validator (no program produces or reads it yet, the owner must review its README decisions); `screen/1` has a proposed v1 fixture and validator too (checked against the site-model fixture; nothing produces or reads it yet).
 Not done: the consumer repos do not yet run `check-consumer` in their CI; the field-by-field READMEs are short; no JSON Schema files yet (shape checks only).
